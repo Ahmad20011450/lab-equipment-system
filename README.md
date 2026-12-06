@@ -35,3 +35,13 @@ ADMIN_PASSWORD=
 
 6. `php artisan migrate --seed`
 7. `php artisan serve` ثم افتح http://127.0.0.1:8000
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/0020e27c-e6b3-4b51-b054-160f378ac174" />
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/1589221d-9fdb-4d02-9504-a0b68898116c" />
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/991c71a1-bbd9-404f-9f9a-290ce5f103fb" />
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/c04bf383-6479-48c2-b43e-c16c2333ee5e" />
+
+
