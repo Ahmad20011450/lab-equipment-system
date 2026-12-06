@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!-- تغيير 1: اللغة عربية والاتجاه من اليمين لليسار -->
+<html lang="ar" dir="rtl">
+
+<head>
+    <!-- تغيير 2: ترميز يدعم العربي، ودعم شاشة الموبايل -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="نظام إدارة معدات المختبر">
+
+    <!-- تغيير 3: اسم التبويب -->
+    <title>نظام إدارة معدات المختبر</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="crud">
+
+        <!-- تغيير 4: رأس الصفحة، يظهر بكل الواجهات -->
+        <div class="head">
+            <h2>معدات المختبر</h2>
+            <p>نظام إدارة وإعارة المعدات</p>
+        </div>
+
+        <!-- تغيير 5: قائمة التنقل، مخفية بواجهة الدخول -->
+        <nav id="menu" hidden>
+            <button type="button" onclick="showPage('home')">الرئيسية</button>
+            <button type="button" onclick="showPage('tools')">المعدات</button>
+            <button type="button" onclick="showPage('loans')">الإعارات</button>
+            <button type="button" onclick="showPage('login')">تسجيل الخروج</button>
+        </nav>
+
+        <!-- ================= الواجهة 1: تسجيل الدخول ================= -->
+        <!-- تغيير 6: واجهة جديدة -->
+        <section id="login" class="page">
+            <h3>تسجيل الدخول</h3>
+            <div class="inputs">
+                <input type="email" id="email" placeholder="البريد الإلكتروني">
+                <input type="password" id="password" placeholder="كلمة المرور">
+                <button type="button" onclick="showPage('home')">دخول</button>
+            </div>
+        </section>
+
+        <!-- ================= الواجهة 2: الرئيسية ================= -->
+        <!-- تغيير 7: واجهة جديدة فيها الإحصائيات -->
+        <section id="home" class="page" hidden>
+            <h3>الرئيسية</h3>
+            <div class="stats">
+                <p>إجمالي المعدات: <strong id="totalCount">0</strong></p>
+                <p>المتاحة: <strong id="availableCount">0</strong></p>
+                <p>المعارة: <strong id="loanedCount">0</strong></p>
+                <p>قيد الصيانة: <strong id="repairCount">0</strong></p>
+            </div>
+        </section>
+
+        <!-- ================= الواجهة 3: المعدات ================= -->
+        <!-- تغيير 8: واجهة جديدة لإدارة الأجهزة -->
+        <section id="tools" class="page" hidden>
+            <h3>المعدات</h3>
+            <div class="inputs">
+                <input type="text" id="deviceCode" placeholder="رمز الجهاز">
+                <input type="text" id="deviceName" placeholder="اسم الجهاز">
+                <input type="text" id="deviceCategory" placeholder="الفئة">
+                <input type="number" id="deviceQuantity" placeholder="الكمية" min="1">
+                <select id="deviceStatus" aria-label="حالة الجهاز">
+                    <option>سليم</option>
+                    <option>معطل</option>
+                    <option>قيد الصيانة</option>
+                </select>
+                <input type="text" id="devicePlace" placeholder="المكان">
+                <button type="button" id="addTool">إضافة جهاز</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الرمز</th>
+                        <th>اسم الجهاز</th>
+                        <th>الفئة</th>
+                        <th>الكمية</th>
+                        <th>الحالة</th>
+                        <th>المكان</th>
+                        <th>تعديل</th>
+                        <th>حذف</th>
+                    </tr>
+                </thead>
+                <tbody id="toolsBody"></tbody>
+            </table>
+        </section>
+
+        <!-- ================= الواجهة 4: الإعارات ================= -->
+        <!-- هذه واجهتك القديمة بعد تعديلها -->
+        <section id="loans" class="page" hidden>
+            <h3>الإعارات</h3>
+
+            <!-- تغيير 9: الحقول صارت للإعارة، والمعرفات id بقيت كما هي -->
+            <div class="inputs">
+                <input type="text" id="ToolName" placeholder="اسم الجهاز">
+                <div class="price">
+                    <input type="text" id="ToolType" placeholder="اسم المستعير">
+                    <input type="text" id="Funct" placeholder="الرقم الجامعي">
+                    <label>تاريخ الإعارة
+                        <input type="date" id="InstrumentDate">
+                    </label>
+                    <label>تاريخ الإرجاع
+                        <input type="date" id="ToolHealth">
+                    </label>
+                </div>
+                <input type="number" id="Quantity" placeholder="الكمية" min="1">
+                <button type="button" id="submit">حفظ</button>
+            </div>
+
+            <!-- تغيير 10: نصوص البحث بالعربي -->
+            <div class="outputs">
+                <div class="searchblock">
+                    <input type="text" id="search" placeholder="ابحث" onkeyup="searchDate(this.value)">
+                    <div class="btnsearch">
+                        <button type="button" id="searchTitle" onclick="getSearchMood(this.id)">بحث باسم الجهاز</button>
+                        <button type="button" id="searchCategory" onclick="getSearchMood(this.id)">بحث بتاريخ الإرجاع</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="deleteAll"></div>
+
+            <!-- تغيير 11: عناوين الجدول بالعربي داخل thead -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>الرقم</th>
+                        <th>اسم الجهاز</th>
+                        <th>اسم المستعير</th>
+                        <th>الرقم الجامعي</th>
+                        <th>تاريخ الإعارة</th>
+                        <th>تاريخ الإرجاع</th>
+                        <th>الكمية</th>
+                        <th>تعديل</th>
+                        <th>حذف</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody"></tbody>
+            </table>
+        </section>
+
+    </div>
+
+    <script src="main.js"></script>
+
+    <!-- تغيير 12: كود التنقل بين الواجهات -->
+    <script>
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.hidden = page.id !== id;
+            });
+            document.getElementById('menu').hidden = id === 'login';
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,24 @@
+/* إضافات خاصة بنسخة Laravel، أما تنسيقك فيبقى في style.css */
+/* كل أزرار القائمة بنفس العرض */
+nav > * {
+    flex: 1;
+}
+
+.message {
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.success {
+    background: #166534;
+}
+
+.error {
+    background: #991b1b;
+}
+
+.late {
+    color: #f87171;
+    font-weight: bold;
+}
