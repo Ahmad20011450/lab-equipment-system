@@ -36,12 +36,12 @@ ADMIN_PASSWORD=
 6. `php artisan migrate --seed`
 7. `php artisan serve` ثم افتح http://127.0.0.1:8000
 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/0020e27c-e6b3-4b51-b054-160f378ac174" />
+<img width="1364" height="728" alt="image" src="https://github.com/user-attachments/assets/06c91427-3814-4444-8c7d-d1ecaf108e29" />
 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/1589221d-9fdb-4d02-9504-a0b68898116c" />
+<img width="1366" height="690" alt="image" src="https://github.com/user-attachments/assets/c4965048-f693-4d03-8d55-6ab73b85dad4" />
 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/991c71a1-bbd9-404f-9f9a-290ce5f103fb" />
+<img width="1366" height="690" alt="image" src="https://github.com/user-attachments/assets/ad7e8d46-43a8-4f88-8a2c-7683def95536" />
 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/c04bf383-6479-48c2-b43e-c16c2333ee5e" />
+<img width="1358" height="687" alt="image" src="https://github.com/user-attachments/assets/8f62ace1-fb94-41a9-9a0c-9fb9148779f2" />
 
-
+![Uploading image.png…]()
